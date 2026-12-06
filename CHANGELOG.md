@@ -114,6 +114,12 @@
 <!-- Append-only. One entry per change, written in the same turn as the
 change. Never edit past entries. -->
 
+### 2026-12-06 (plugin directory edition)
+- plugins/dev-workflow-directory/ (new) - none->Markdown-only copy of the Claude plugin - why: the Claude plugin directory validator refused main @ 99e3d66 (6 blocking, 1 refused) because unverified orgs cannot ship command hooks, scripts, or AGENTS.md - verified: every file in the folder is .md/.json/.png/LICENSE, no shebangs, no hooks/mcpServers, no curl/npx, 44.5 KB of text, `sh scripts/validate.sh` passes.
+- plugins/dev-workflow-directory/skills/workflow/SKILL.md - hook heartbeat check->manual lint/test instructions; added Session continuity block (from the Codex port) and in-skill domain classification replacing team-router.sh - why: those behaviours came from SessionStart/UserPromptSubmit/PostToolUse/Stop hooks the directory edition cannot ship.
+- plugins/dev-workflow-directory/.claude-plugin/icon.png (new) - 1024x1024 PNG listing icon - why: validator warning, icon required at first portal save.
+- Root plugin unchanged; full edition stays installable from GitHub.
+
 ### 2026-09-05 (measurement: router benchmark)
 - tests/router-cases.tsv — new (68 labeled prompts) — the router had never been
   measured against anything but ad-hoc spot checks, so no accuracy claim about
