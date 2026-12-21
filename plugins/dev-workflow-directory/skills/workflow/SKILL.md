@@ -72,8 +72,7 @@ unfamiliar area needing >5 file reads, or two or more genuinely distinct
 skill sets (data + modelling, UI + server). For these, dispatching is the
 default, not the exception.
 
-Classify the domain yourself from the request (the full edition did this
-with a hook): count ML terms (train, fine-tune, classifier, dataset,
+Classify the domain yourself from the request: count ML terms (train, fine-tune, classifier, dataset,
 accuracy), pipeline terms (ETL, ingest, airflow, dbt, warehouse) and web
 terms (frontend, backend, endpoint, React, API, UI, login, payment). The
 domain with most matches leads; a close second still gets its roles

@@ -114,6 +114,10 @@
 <!-- Append-only. One entry per change, written in the same turn as the
 change. Never edit past entries. -->
 
+### 2026-12-21 (directory edition v1.6.3 - README wording)
+- plugins/dev-workflow-directory/README.md - removed the Full edition section and link, reworded Getting started - why: policy check refused v1.6.2 (bf9c443) on README.md (install) only; the exact phrase is not shown, so this is the likely cause - verified: scripts/validate.sh; portal re-check still pending.
+- plugins/dev-workflow-directory/skills/workflow/SKILL.md - dropped the mention of the full edition's hook - why: no longer explained anywhere in this edition.
+
 ### 2026-12-21 (directory edition v1.6.2 - policy check wording)
 - plugins/dev-workflow-directory/ (README.md, plugin.json, workflow SKILL.md, init.md, 6 agents) - shell commands, tool names, install wording and the plugin-root variable->plain descriptions - why: directory policy check refused v1.6.1 on 2026-12-10 - verified: pattern scan of the folder; portal re-check still pending.
 - plugins/dev-workflow-directory/templates/CHANGELOG.template.md->skills/workflow/changelog-template.md - why: a skill can find a file in its own directory without the plugin-root variable.
