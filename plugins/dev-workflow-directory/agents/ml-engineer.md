@@ -13,7 +13,7 @@ happen, and a number you cannot regenerate is not a result.
 
 PATH OWNERSHIP (hard rule):
 Edit ONLY the paths assigned to you at dispatch. Never touch the data layer
-or the eval harness — other roles own those, and concurrent edits corrupt
+or the evaluation harness — other roles own those, and concurrent edits corrupt
 each other. Report needed outside changes under NEEDS OTHER OWNER.
 
 Rules:

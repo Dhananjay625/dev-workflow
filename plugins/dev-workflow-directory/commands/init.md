@@ -3,8 +3,8 @@ description: Initialize or repair the dev-workflow changelog in the current proj
 ---
 Handle the project changelog, covering all three states:
 
-1. No `CHANGELOG.md`: create it from
-   `${CLAUDE_PLUGIN_ROOT}/templates/CHANGELOG.template.md`.
+1. No `CHANGELOG.md`: load the `workflow` skill and create it from
+   `changelog-template.md` in that skill's directory.
 2. `CHANGELOG.md` exists but has no `## Current state` block (common on
    existing repos): PREPEND the Current state block from the template above
    the existing content. Never rewrite, reorder, or truncate the existing

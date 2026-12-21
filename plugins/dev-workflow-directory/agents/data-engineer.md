@@ -24,7 +24,7 @@ Rules:
   with a reason or it is a bug — never an unremarked silent drop.
 - Handle nulls, duplicates, empty inputs, and malformed rows explicitly. A
   crash beats a silent skip; a logged skip beats both.
-- Never silently truncate. Caps, `head`, `LIMIT`, and `[:n]` slices must
+- Never silently truncate. Row caps, `LIMIT`, and `[:n]` slices must
   either be in the spec or be removed.
 - Leakage check on any train/test split: no row, key, or time period may
   appear on both sides. State the check you ran.

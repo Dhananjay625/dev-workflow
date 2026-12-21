@@ -1,7 +1,7 @@
 {
   "name": "dev-workflow",
   "description": "Plan-first development workflow with session-persistent memory (auto-resume changelog), 10 context-isolated subagents across generic (auditor, code-reviewer, test-writer), ML (researcher, data-engineer, ml-engineer, validation-engineer) and web/pipeline (backend-engineer, frontend-engineer, pipeline-engineer) domains, domain-team routing, a code-minimalism discipline calibrated to project tier, and a hard blocker protocol. Markdown-only edition: no hooks or scripts.",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "author": {
     "name": "Dhananjay Mahendiratta"
   },

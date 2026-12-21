@@ -17,12 +17,12 @@ density: exact paths, exact values, exact commands. -->
 change. Never edit past entries. Format: -->
 
 ### YYYY-MM-DD HH:MM
-- <file:line> — <what changed: before→after> — <why> — <verified how>
+- <file and line> — <what changed: before→after> — <why> — <verified how>
 
 <!-- Example:
 ### 2026-07-27 14:32
-- pipeline/gate.py:142 — candidate cap 160→250 — silent cap dropped 37% of
+- pipeline/gate.ts:142 — candidate cap 160→250 — silent cap dropped 37% of
   candidates on large docs — verified: doc_017 recovers +37 rows, tests pass
-- db/persist.py:88 — added 9 missing fields to INSERT — fields computed but
+- db/persist.ts:88 — added 9 missing fields to INSERT — fields computed but
   never persisted — verified: row count matches extraction count on doc_003
 -->

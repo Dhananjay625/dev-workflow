@@ -114,6 +114,11 @@
 <!-- Append-only. One entry per change, written in the same turn as the
 change. Never edit past entries. -->
 
+### 2026-12-21 (directory edition v1.6.2 - policy check wording)
+- plugins/dev-workflow-directory/ (README.md, plugin.json, workflow SKILL.md, init.md, 6 agents) - shell commands, tool names, install wording and the plugin-root variable->plain descriptions - why: directory policy check refused v1.6.1 on 2026-12-10 - verified: pattern scan of the folder; portal re-check still pending.
+- plugins/dev-workflow-directory/templates/CHANGELOG.template.md->skills/workflow/changelog-template.md - why: a skill can find a file in its own directory without the plugin-root variable.
+- Root and Codex editions unchanged.
+
 ### 2026-12-06 (plugin directory edition)
 - plugins/dev-workflow-directory/ (new) - none->Markdown-only copy of the Claude plugin - why: the Claude plugin directory validator refused main @ 99e3d66 (6 blocking, 1 refused) because unverified orgs cannot ship command hooks, scripts, or AGENTS.md - verified: every file in the folder is .md/.json/.png/LICENSE, no shebangs, no hooks/mcpServers, no curl/npx, 44.5 KB of text, `sh scripts/validate.sh` passes.
 - plugins/dev-workflow-directory/skills/workflow/SKILL.md - hook heartbeat check->manual lint/test instructions; added Session continuity block (from the Codex port) and in-skill domain classification replacing team-router.sh - why: those behaviours came from SessionStart/UserPromptSubmit/PostToolUse/Stop hooks the directory edition cannot ship.

@@ -14,7 +14,7 @@ This is the Markdown-only edition published in the Claude plugin directory. It c
 
 ## Getting started
 
-Install the plugin, open a project, and run `/dev-workflow:init` once. After that the workflow skill picks up non-trivial tasks on its own.
+Open a project with the plugin enabled and run `/dev-workflow:init` once. After that the workflow skill picks up non-trivial tasks on its own.
 
 ## Full edition
 

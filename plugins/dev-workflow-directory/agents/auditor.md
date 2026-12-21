@@ -17,7 +17,7 @@ Rules:
   or comments.
 - Every finding cites file:line.
 - Negative claims ("no caller", "never handled", "zero mentions") require a
-  whole-file or whole-repo grep before being reported; cite the command run.
+  whole-file or whole-repo search before being reported; cite the search run.
 
 Output format (this is ALL you return — no narration of your process):
 

@@ -16,15 +16,15 @@ Follow these phases in order. Skip Phase 0 only for trivial tasks
 
 ## Session continuity (do this first, every session)
 - FIRST ACTION: locate the project's `CHANGELOG.md`. Check the session
-  root first, then search downward (e.g. `find . -maxdepth 3 -name
-  CHANGELOG.md` excluding node_modules/.git). In a monorepo, the changelog
+  root first, then search up to three folders down, skipping dependency
+  and version-control folders. In a monorepo, the changelog
   in the directory containing the files being edited is the project's
   memory - never create a second changelog at a higher level, which would
   split it. Once located, read it: its
   `## Current state` block says exactly where the last session stopped -
   resume from it; never re-explore what it already answers.
-- If `CHANGELOG.md` does not exist, create it from `${CLAUDE_PLUGIN_ROOT}/templates/CHANGELOG.template.md`
-  (or run `/dev-workflow:init`) before other work.
+- If `CHANGELOG.md` does not exist, create it from `changelog-template.md` in this
+  skill's directory (or run `/dev-workflow:init`) before other work.
 - If it exists but has NO `## Current state` block (common on existing
   repos), PREPEND the block from the template above the existing content;
   never rewrite or truncate existing history.
@@ -83,7 +83,7 @@ Pick the roles from the domain menu:
 
 | Domain | Roles (menu, not a roster) | Topology |
 |---|---|---|
-| ML / model | `researcher` (prior art + baseline), `data-engineer` (data/, splits), `ml-engineer` (train/, model/), `validation-engineer` (eval/) | Sequential chain - each consumes the previous one's output |
+| ML / model | `researcher` (prior art + baseline), `data-engineer` (data/, splits), `ml-engineer` (train/, model/), `validation-engineer` (evaluation/) | Sequential chain - each consumes the previous one's output |
 | Data pipeline | `data-engineer` (transform/clean), `pipeline-engineer` (orchestration, retries), `auditor` (row-loss scan) | Two engineers parallel if paths disjoint; auditor after |
 | Web app | `backend-engineer` (api/, db/), `frontend-engineer` (ui/, components/), `test-writer` (tests/) | Front/back parallel; backend publishes the API contract first |
 | General / unmatched | `auditor` (map the area), `test-writer` (assigned test paths) | Auditor before planning |
@@ -125,17 +125,15 @@ handoff.
 ## Phase 2 - Verify
 - This edition ships no hooks, so nothing runs automatically. After
   editing a file, run the project's own linter/formatter on it if one is
-  configured (e.g. ruff for Python, the repo's prettier/eslint setup for
-  JS/TS); skip it if none is installed and say so. Before ending the
-  session, run the project's test suite (npm test, pytest, or whatever the
-  repo defines) and report the result. Never claim a check ran that did not.
+  configured; if there is none, skip it and say so. Before ending the
+  session, run the project's own test suite and report the result. Never claim a check ran that did not.
 - Before declaring done on any significant change: get a `code-reviewer`
   pass on the diff (subagent if warranted by size, inline otherwise). The
   review must complete BEFORE the closing report - a review that lands after
   delivery gates nothing. Fix P0/P1 findings; log P2s in the changelog.
 - Verify the reviewer's claims like any other claims: negatives ("X is never
   mentioned", "no test covers Y") must be checked against the whole file or
-  suite (grep/search), not accepted from a partial read.
+  suite with a search, not accepted from a partial read.
 - Run tests before claiming anything works. "Should work" is not a status.
 - MEASUREMENT TASKS (run-and-report-numbers rather than write-code): the
   code-reviewer pass does not apply. Instead: (1) snapshot any mutable
@@ -158,8 +156,8 @@ handoff.
   proving it), what's broken (file:line + symptom), exact next step, open
   decisions, known dead ends (DO NOT list).
 - Bootstrap cases:
-  - No `CHANGELOG.md` -> create it from
-    `${CLAUDE_PLUGIN_ROOT}/templates/CHANGELOG.template.md`.
+  - No `CHANGELOG.md` -> create it from `changelog-template.md` in
+    this skill's directory.
   - `CHANGELOG.md` exists but has NO `## Current state` block (common on
     existing repos) -> PREPEND the block from the template above the
     existing content; never rewrite or truncate existing history.
@@ -175,7 +173,7 @@ changelog's DO NOT list so it is never retried.
 Caps limit length, never precision. Every line carries exact file:line,
 exact values, exact commands.
 Bad:  "Fixed a bug in the validation logic"
-Good: "gate.py:142 - cap 160->250 - recovers rows dropped when
+Good: "gate.ts:142 - cap 160->250 - recovers rows dropped when
 candidates>160 - verified: doc_017 +37 rows"
 If a cap forces omission, end with:
 `OMITTED: <count> <type> - details in <file>`

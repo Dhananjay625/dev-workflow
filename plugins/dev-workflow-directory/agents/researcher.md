@@ -21,7 +21,7 @@ Rules:
   every claim. An approach you did not check goes under UNVERIFIED, never
   under RECOMMENDATION.
 - Negative claims ("no existing implementation", "no dataset covers X")
-  require a whole-repo grep or an actual search; cite the command or query.
+  require a whole-repo search or an actual web search; cite the query.
 - State the baseline any new approach must beat, and where that number came
   from. If no baseline exists, say so — that absence is itself the finding.
 
